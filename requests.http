@@ -1,0 +1,63 @@
+@baseUrl = http://localhost:3000
+
+### 1. Get all products (happy path)
+GET {{baseUrl}}/products
+
+### 2. Filter products by category
+GET {{baseUrl}}/products?category=jeans
+
+### 3. Filter products by stock status and price range (combinable)
+GET {{baseUrl}}/products?category=jeans&inStock=true&minPrice=1000&maxPrice=5000
+
+### 4. Filter that matches nothing (expect empty array [])
+GET {{baseUrl}}/products?category=shoes&minPrice=99999
+
+### 5. Get products by category route param (happy path)
+GET {{baseUrl}}/products/category/jackets
+
+### 6. Empty category (expect empty array [], not an error)
+GET {{baseUrl}}/products/category/hats
+
+### 7. Get single product by ID (happy path)
+GET {{baseUrl}}/products/1
+
+### 8. Unknown ID (expect 404 Not Found)
+GET {{baseUrl}}/products/999
+
+### 9. Non-numeric ID (expect 400 Bad Request)
+GET {{baseUrl}}/products/abc
+
+### 10. Create a new product (expect 201 Created)
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Linen Summer Shirt",
+  "description": "Lightweight breathable linen button-up shirt.",
+  "price": 1950,
+  "category": "t-shirts",
+  "sizes": ["S", "M", "L"],
+  "colors": ["White", "Beige"],
+  "inStock": true
+}
+
+### 11. Create a product with a missing field (expect 400 Bad Request)
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Incomplete Product",
+  "price": 1500
+}
+
+### 12. Partially update a product (only changes fields sent)
+PATCH {{baseUrl}}/products/1
+Content-Type: application/json
+
+{
+  "price": 950,
+  "inStock": false
+}
+
+### 13. Delete a product (expect 204 No Content)
+DELETE {{baseUrl}}/products/2
